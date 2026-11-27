@@ -1,0 +1,169 @@
+version: '3.8'
+
+networks:
+  iot-net:
+    driver: bridge
+
+services:
+  iot-minio:
+    image: pgsty/silo:latest
+    container_name: iot-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - iot-minio-data:/data
+    networks:
+      - iot-net
+
+  iot-postgres:
+    image: postgres:17
+    container_name: iot-postgres
+    environment:
+      POSTGRES_USER: iot
+      POSTGRES_PASSWORD: iot_password
+      POSTGRES_DB: iot
+    ports:
+      - "5432:5432"
+    volumes:
+      - iot-postgres-data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - iot-net
+  iot-lakekeeper-migrate:
+    image: quay.io/lakekeeper/catalog:latest-main
+    container_name: iot-lakekeeper-migrate
+    command: ["migrate"]
+    restart: "no"
+    environment:
+      - LAKEKEEPER__PG_ENCRYPTION_KEY=This-is-NOT-Secure!
+      - LAKEKEEPER__PG_DATABASE_URL_READ=postgresql://iot:iot_password@iot-postgres:5432/iot
+      - LAKEKEEPER__PG_DATABASE_URL_WRITE=postgresql://iot:iot_password@iot-postgres:5432/iot
+      - RUST_LOG=info
+    depends_on:
+      - iot-postgres
+    networks:
+      - iot-net
+
+  iot-lakekeeper:
+    image: quay.io/lakekeeper/catalog:latest-main
+    container_name: iot-lakekeeper
+    command: serve
+    environment:
+      - LAKEKEEPER__PG_ENCRYPTION_KEY=This-is-NOT-Secure!
+      - LAKEKEEPER__PG_DATABASE_URL_READ=postgresql://iot:iot_password@iot-postgres:5432/iot
+      - LAKEKEEPER__PG_DATABASE_URL_WRITE=postgresql://iot:iot_password@iot-postgres:5432/iot
+      - LAKEKEEPER__SKIP_STORAGE_VALIDATION=true
+    ports:
+      - "8181:8181"
+    depends_on:
+      - iot-postgres
+    networks:
+      - iot-net
+
+  iot-trino:
+    image: trinodb/trino:476
+    container_name: iot-trino
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./catalog:/etc/trino/catalog
+    depends_on:
+      - iot-minio
+      - iot-lakekeeper
+    networks:
+      - iot-net
+
+  iot-kafka:
+    image: apache/kafka:3.8.0
+    container_name: iot-kafka
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,PLAINTEXT_HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://iot-kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@iot-kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    networks:
+      - iot-net
+
+  iot-flink-jobmanager:
+    image: flink:1.20-java11
+    container_name: iot-flink-jobmanager
+    ports:
+      - "8082:8081"
+    command: jobmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: iot-flink-jobmanager
+    volumes:
+      - ./flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar
+      - ./flink/lib/flink-connector-jdbc-3.3.0-1.20.jar:/opt/flink/lib/flink-connector-jdbc-3.3.0-1.20.jar
+      - ./flink/lib/flink-connector-jdbc-postgres-3.3.0-1.20.jar:/opt/flink/lib/flink-connector-jdbc-postgres-3.3.0-1.20.jar
+      - ./flink/lib/postgresql-42.7.3.jar:/opt/flink/lib/postgresql-42.7.3.jar
+      - ./flink/sql:/opt/flink/sql
+      - iot-flink-checkpoints:/opt/flink/checkpoints
+    depends_on:
+      - iot-kafka
+      - iot-postgres
+    networks:
+      - iot-net
+
+  iot-flink-taskmanager:
+    image: flink:1.20-java11
+    container_name: iot-flink-taskmanager
+    command: taskmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: iot-flink-jobmanager
+        taskmanager.numberOfTaskSlots: 4
+    volumes:
+      - ./flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar
+      - ./flink/lib/flink-connector-jdbc-3.3.0-1.20.jar:/opt/flink/lib/flink-connector-jdbc-3.3.0-1.20.jar
+      - ./flink/lib/flink-connector-jdbc-postgres-3.3.0-1.20.jar:/opt/flink/lib/flink-connector-jdbc-postgres-3.3.0-1.20.jar
+      - ./flink/lib/postgresql-42.7.3.jar:/opt/flink/lib/postgresql-42.7.3.jar
+      - ./flink/sql:/opt/flink/sql
+      - iot-flink-checkpoints:/opt/flink/checkpoints
+    depends_on:
+      - iot-flink-jobmanager
+    networks:
+      - iot-net
+
+  iot-producer:
+    image: python:3.11-slim
+    container_name: iot-producer
+    working_dir: /app
+    volumes:
+      - ./producer:/app
+    command: >
+      /bin/bash -c "
+      pip install --no-cache-dir kafka-python==2.0.2 &&
+      python producer.py"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      KAFKA_BOOTSTRAP_SERVERS: iot-kafka:9092
+      KAFKA_TOPIC: iot-events
+    depends_on:
+      - iot-kafka
+    networks:
+      - iot-net
+
+
+volumes:
+  iot-minio-data:
+  iot-postgres-data:
+  iot-flink-checkpoints:

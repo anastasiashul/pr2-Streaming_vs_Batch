@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="Q7r2t9vCFjnX13gWGNyR">
+    <mxGraphModel dx="1158" dy="1210" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bauimKGDdyHj_lFGZPRd-4" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-6" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-5" connectable="0" parent="bauimKGDdyHj_lFGZPRd-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="JSON-события" vertex="1">
+          <mxGeometry relative="1" x="-0.0776" y="1" as="geometry">
+            <mxPoint y="-39" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Producer" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-7" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-8" connectable="0" parent="bauimKGDdyHj_lFGZPRd-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Kafka stream" vertex="1">
+          <mxGeometry relative="1" x="0.0082" y="3" as="geometry">
+            <mxPoint y="-37" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Apache Kafka" vertex="1">
+          <mxGeometry height="60" width="120" x="250" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-10" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-12" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-11" connectable="0" parent="bauimKGDdyHj_lFGZPRd-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Чистые события" vertex="1">
+          <mxGeometry relative="1" x="-0.1952" y="2" as="geometry">
+            <mxPoint x="14" y="-38" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Apache Flink SQL" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-13" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-15" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-14" connectable="0" parent="bauimKGDdyHj_lFGZPRd-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL-запросы" vertex="1">
+          <mxGeometry relative="1" x="-0.0898" y="2" as="geometry">
+            <mxPoint x="-1" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Flink checkpoints" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="SQL / BI" vertex="1">
+          <mxGeometry height="60" width="120" x="901" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-18" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="bauimKGDdyHj_lFGZPRd-16" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.3133" as="geometry">
+            <mxPoint x="449.58756592292093" y="210" as="sourcePoint" />
+            <mxPoint x="630" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-19" connectable="0" parent="bauimKGDdyHj_lFGZPRd-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="checkpoint progress" vertex="1">
+          <mxGeometry relative="1" x="-0.2619" y="-2" as="geometry">
+            <mxPoint x="82" y="-19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-20" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-22" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-21" connectable="0" parent="bauimKGDdyHj_lFGZPRd-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL-запросы" vertex="1">
+          <mxGeometry relative="1" x="-0.112" y="-3" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="&lt;pre&gt;&lt;font face=&quot;Helvetica&quot;&gt;MinIO + Lakekeeper&lt;br&gt;Iceberg table&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-23" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bauimKGDdyHj_lFGZPRd-22" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.4286" as="geometry">
+            <mxPoint x="540" y="95" as="sourcePoint" />
+            <mxPoint x="590" y="45" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-24" connectable="0" parent="bauimKGDdyHj_lFGZPRd-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Запись в Iceberg —&amp;nbsp;&lt;div&gt;планируемое расширение&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2335" y="-4" as="geometry">
+            <mxPoint x="-2" y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-25" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-27" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-26" connectable="0" parent="bauimKGDdyHj_lFGZPRd-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Аналитические запросы" vertex="1">
+          <mxGeometry relative="1" x="0.1829" y="2" as="geometry">
+            <mxPoint x="-2" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-27" parent="1" style="whiteSpace=wrap;html=1;rounded=1;roundedPerimeter=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="&lt;pre&gt;&lt;font face=&quot;Helvetica&quot;&gt;Trino&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="901" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Легенда&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="240" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="272.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Реализовано в текущем потоке" vertex="1">
+          <mxGeometry height="30" width="130" x="130" y="272.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Состояние и отказоустойчивость" vertex="1">
+          <mxGeometry height="30" width="60" x="130" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Планируемое расширение" vertex="1">
+          <mxGeometry height="30" width="60" x="130" y="348" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-38" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-40" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-43" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-39" connectable="0" parent="bauimKGDdyHj_lFGZPRd-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="JSON-события" vertex="1">
+          <mxGeometry relative="1" x="-0.0776" y="1" as="geometry">
+            <mxPoint y="-39" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Симулятор IoT-событий (Producer)" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-41" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-43" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-46" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-42" connectable="0" parent="bauimKGDdyHj_lFGZPRd-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Kafka stream" vertex="1">
+          <mxGeometry relative="1" x="0.0082" y="3" as="geometry">
+            <mxPoint y="-37" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-43" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Apache Kafka" vertex="1">
+          <mxGeometry height="60" width="120" x="250" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-44" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-46" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-49" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-45" connectable="0" parent="bauimKGDdyHj_lFGZPRd-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Чистые события" vertex="1">
+          <mxGeometry relative="1" x="-0.1952" y="2" as="geometry">
+            <mxPoint x="14" y="-38" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-46" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Apache Flink SQL" vertex="1">
+          <mxGeometry height="60" width="120" x="460" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-47" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-49" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-51" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-48" connectable="0" parent="bauimKGDdyHj_lFGZPRd-47" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL-запросы" vertex="1">
+          <mxGeometry relative="1" x="-0.0898" y="2" as="geometry">
+            <mxPoint x="-1" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-49" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Flink checkpoints" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-51" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="SQL / BI" vertex="1">
+          <mxGeometry height="60" width="120" x="901" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-52" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="bauimKGDdyHj_lFGZPRd-50" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.3133" as="geometry">
+            <mxPoint x="449.58756592292093" y="210" as="sourcePoint" />
+            <mxPoint x="630" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-53" connectable="0" parent="bauimKGDdyHj_lFGZPRd-52" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="checkpoint progress" vertex="1">
+          <mxGeometry relative="1" x="-0.2619" y="-2" as="geometry">
+            <mxPoint x="82" y="-19" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-54" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-56" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-61" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-55" connectable="0" parent="bauimKGDdyHj_lFGZPRd-54" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="SQL-запросы" vertex="1">
+          <mxGeometry relative="1" x="-0.112" y="-3" as="geometry">
+            <mxPoint x="1" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-56" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="&lt;pre&gt;&lt;font face=&quot;Helvetica&quot;&gt;MinIO + Lakekeeper&lt;br&gt;Iceberg table&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="670" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-57" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bauimKGDdyHj_lFGZPRd-56" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.4286" as="geometry">
+            <mxPoint x="540" y="95" as="sourcePoint" />
+            <mxPoint x="590" y="45" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-58" connectable="0" parent="bauimKGDdyHj_lFGZPRd-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Запись в Iceberg —&amp;nbsp;&lt;div&gt;планируемое расширение&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2335" y="-4" as="geometry">
+            <mxPoint x="-2" y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-59" edge="1" parent="1" source="bauimKGDdyHj_lFGZPRd-61" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="bauimKGDdyHj_lFGZPRd-51" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-60" connectable="0" parent="bauimKGDdyHj_lFGZPRd-59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Аналитические запросы" vertex="1">
+          <mxGeometry relative="1" x="0.1829" y="2" as="geometry">
+            <mxPoint x="-2" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-61" parent="1" style="whiteSpace=wrap;html=1;rounded=1;roundedPerimeter=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="&lt;pre&gt;&lt;font face=&quot;Helvetica&quot;&gt;Trino&lt;/font&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="901" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Легенда&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="240" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="272.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-64" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Реализовано в текущем потоке" vertex="1">
+          <mxGeometry height="30" width="130" x="130" y="272.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-65" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-66" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Состояние и отказоустойчивость" vertex="1">
+          <mxGeometry height="30" width="60" x="130" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-67" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="" vertex="1">
+          <mxGeometry height="30" width="50" x="60" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="bauimKGDdyHj_lFGZPRd-68" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="Планируемое расширение" vertex="1">
+          <mxGeometry height="30" width="60" x="130" y="348" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
